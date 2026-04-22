@@ -1,0 +1,114 @@
+[
+  {
+    "report_name": "Daily Sales Report",
+    "report_code": "POS001",
+    "data_types": {
+      "metadata": {
+        "business_day": "date_range",
+        "printed_at": "datetime",
+        "printed_by": "string",
+        "pos_id": "string"
+      },
+      "summary": {
+        "check_total": "decimal",
+        "sales_total": "decimal",
+        "round_total": "decimal",
+        "service_charge": "decimal",
+        "tax": "decimal",
+        "tips": "decimal",
+        "discount_total": "decimal",
+        "void_item_total": "decimal",
+        "no_of_checks": "integer",
+        "no_of_guests": "integer",
+        "sales_per_check": "decimal",
+        "sales_per_guest": "decimal",
+        "open_checks_total": "decimal",
+        "no_of_open_checks": "integer"
+      },
+      "payment_by_type": [
+        {
+          "pay_type": "string",
+          "tips": "decimal",
+          "pay_total": "decimal"
+        }
+      ],
+      "discount_by_type": [
+        {
+          "discount_type": "string",
+          "discount_total": "decimal"
+        }
+      ]
+    }
+  },
+  {
+    "report_name": "Hourly Sales Report",
+    "report_code": "POS002",
+    "data_types": {
+      "metadata": {
+        "date_range": "date_range",
+        "printed_at": "datetime",
+        "printed_by": "string",
+        "pos_id": "string"
+      },
+      "outlets": [
+        {
+          "outlet_name": "string",
+          "periods": [
+            {
+              "period": "time_range",
+              "checks_count": "integer",
+              "guests": "integer",
+              "gross_sales": "decimal",
+              "net_sales": "decimal",
+              "sales_per_check": "decimal",
+              "sales_per_guest": "decimal"
+            }
+          ],
+          "sub_total": {
+            "checks_count": "integer",
+            "guests": "integer",
+            "gross_sales": "decimal",
+            "net_sales": "decimal",
+            "sales_per_check": "decimal",
+            "sales_per_guest": "decimal"
+          }
+        }
+      ],
+      "grand_total": {
+        "checks_count": "integer",
+        "guests": "integer",
+        "gross_sales": "decimal",
+        "net_sales": "decimal",
+        "sales_per_check": "decimal",
+        "sales_per_guest": "decimal"
+      }
+    }
+  },
+  {
+    "report_name": "Hourly Sales Report By Department",
+    "report_code": "POS003",
+    "data_types": {
+      "metadata": {
+        "date_range": "date_range",
+        "printed_at": "datetime",
+        "printed_by": "string",
+        "pos_id": "string"
+      },
+      "hourly_rows": [
+        {
+          "time_slot": "time_range",
+          "departments": {
+            "food": "decimal",
+            "non_alcoholic_beverage": "decimal"
+          },
+          "grand_total": "decimal"
+        }
+      ],
+      "grand_total": {
+        "food": "decimal",
+        "non_alcoholic_beverage": "decimal",
+        "total": "decimal"
+      }
+    }
+  }
+]
